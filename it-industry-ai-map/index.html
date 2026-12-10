@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT 行业 AI 改写地图：全岗位 × 细分行业</title>
+<style>
+  :root{
+    --ink:#14171c;
+    --ink-soft:#4a515d;
+    --ink-faint:#7b8391;
+    --line:#e2e5ea;
+    --bg:#fafbfc;
+    --card:#ffffff;
+    --accent:#0f6b6b;
+    --accent-soft:#eef7f6;
+    --red:#b8452f;
+    --red-soft:#fdf2ef;
+    --blue:#1f5fa8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:40px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+  h1{font-size:32px;line-height:1.28;margin:0 0 12px;letter-spacing:-.015em}
+  .sub{color:var(--ink-soft);font-size:15px;margin:0;max-width:46em}
+  .meta{margin-top:16px;font-size:13px;color:var(--ink-faint)}
+  h2{font-size:21px;margin:54px 0 8px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+  h2 .num{font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 9px;letter-spacing:.06em;flex:none;position:relative;top:-2px}
+  h3{font-size:16px;margin:24px 0 6px}
+  p{margin:12px 0}
+  .lede{color:var(--ink-soft);font-size:15px;margin-top:4px}
+  ul,ol{padding-left:22px;margin:12px 0}
+  li{margin:6px 0}
+  strong{font-weight:600}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(31,95,168,.25)}
+  a:hover{border-bottom-color:var(--blue)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px 19px}
+  .stat .big{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+  .stat .big.down{color:var(--red)}
+  .stat .big.up{color:var(--accent)}
+  .stat .label{font-size:13.5px;color:var(--ink-soft);margin-top:6px}
+  .stat .src{font-size:12px;color:var(--ink-faint);margin-top:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .card.warn{background:var(--red-soft);border-color:#f0d8d1}
+  .card.note{background:var(--accent-soft);border-color:#cfe6e4}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:11px 11px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.05em;color:var(--ink-faint);font-weight:600;text-transform:uppercase}
+  td:first-child{width:20%;font-weight:600}
+  td:last-child{width:27%;color:var(--ink-soft)}
+  .band{margin:34px 0 4px;padding:6px 0 6px 14px;border-left:2px solid var(--accent);font-weight:600;font-size:15.5px}
+  .band.pressure{border-left-color:var(--red)}
+  .band .n{font-weight:400;color:var(--ink-faint);font-size:13px;margin-left:8px}
+  .tag{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:4px;background:#eef1f5;color:var(--ink-soft);margin-right:4px}
+  .tag.red{background:#fbeae5;color:#a03c28}
+  .tag.green{background:#e8f4f2;color:#0b5d5d}
+  .hits{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .hits .h{font-weight:600;font-size:15px;margin-bottom:4px}
+  .hits p{margin:6px 0;font-size:14.5px;color:var(--ink-soft)}
+  .path{border-left:2px solid var(--accent);padding:2px 0 2px 18px;margin:20px 0}
+  .path .t{font-weight:600}
+  .path .why{font-size:14px;color:var(--ink-soft);margin:4px 0}
+  .path .do{font-size:14px;color:var(--ink);margin:6px 0 0}
+  .path .do b{color:var(--accent);font-weight:600}
+  .sources{font-size:13.5px;color:var(--ink-soft)}
+  .sources li{margin:8px 0}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-faint)}
+  @media (max-width:720px){
+    .wrap{padding:34px 16px 70px}
+    h1{font-size:25px}
+    .stats{grid-template-columns:1fr}
+    table{font-size:13px}
+    td:first-child,td:last-child{width:auto}
+    th:nth-child(2),td:nth-child(2){display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">IT Industry × AI · Full Role Map</div>
+  <h1>IT 行业 AI 改写地图：全岗位 × 细分行业</h1>
+  <p class="sub">John，这一版把范围放到整个 IT：13 组 IT 岗位、11 个细分行业，每条都标了证据或判断来源。凡是预测，都会写清是谁的预测。</p>
+  <div class="meta">整理于 2026 年 12 月 10 日 ｜ 数据窗口：2025–2026 年公开来源</div>
+</header>
+
+<h2><span class="num">00</span>先定一个读法</h2>
+<p class="lede">别按岗位名判断死活，按任务判断。三个问题足够：</p>
+<ol>
+  <li><strong>这个任务能不能被验证？</strong> 能验证的（跑测试、对账、查文档、改配置）最先被接走；不能验证的（这个需求到底要什么、这个客户的顾虑是什么）留给人。</li>
+  <li><strong>错了谁负责？</strong> 责任越大，人越难被替代。生产库、资金、合规、安全事故，责任就是护城河。</li>
+  <li><strong>需要现场还是需要上下文？</strong> 换硬盘、会议室、车间设备、客户会议室里的眼神，AI 到不了。</li>
+</ol>
+<p>按这个读法，IT 内部会自然分成三层：<span class="tag red">执行层</span>被压价，<span class="tag">中间层</span>被放大但门槛提高，<span class="tag green">判断层</span>反而变贵。</p>
+
+<h2><span class="num">01</span>四个宏观数字</h2>
+
+<div class="stats">
+  <div class="stat">
+    <div class="big">+89M / −128M</div>
+    <div class="label">到 2032 年全球净增 8900 万个岗位（新增 2.17 亿、消失 1.28 亿）。AI 单独看：造约 1900 万、消约 1800 万，净效应略正；雇主预期 79% 的岗位会用上 AI</div>
+    <div class="src">WEF《未来就业报告 2027》，1500+ 雇主，2026-12-02 发布</div>
+  </div>
+  <div class="stat">
+    <div class="big up">+6%</div>
+    <div class="label">美国计算机类职业 2025–2035 整体增长，中位年薪 109,470 美元，年均约 28 万个空缺。但组内分化极大：软件开发 +10%，程序员 −7%，用户支持 −3%</div>
+    <div class="src">U.S. BLS 职业展望手册（2026-08/11 更新）</div>
+  </div>
+  <div class="stat">
+    <div class="big down">−19%</div>
+    <div class="label">22–25 岁在高 AI 暴露职业中的就业，比「按低暴露同龄人增速」应有的水平低约 19%（2025 年 7 月这个数是 15%）。机制是少招，不是多裁；越依赖「可写成文字的知识」的职业降得越多</div>
+    <div class="src">Stanford Digital Economy Lab，ADP 工资数据，2026-08 修订版</div>
+  </div>
+  <div class="stat">
+    <div class="big down">225,225</div>
+    <div class="label">2026 年科技行业已公布裁员人数（788 次，日均 655 人；2025 年为 579）。但 AI 是「被引用的理由」，不必然是「真实原因」</div>
+    <div class="src">TrueUp 裁员追踪（2026-12）；SAP 2026-11 宣布至少裁 1 万人做 AI 重组</div>
+  </div>
+</div>
+
+<p>把这四个数放在一起，画面是这样：<strong>岗位总量还在长，但入口在收窄，中间在被重新定价，顶上更贵。</strong> 这不是「AI 取代程序员」的故事，是「同一批岗位被拆成不同价位」的故事。</p>
+
+<h2><span class="num">02</span>全岗位：13 组，按压力排序</h2>
+<p class="lede">第三列是判断，不是数据；来源和依据放在脚注里可查。</p>
+
+<div class="band pressure">A. 被压得最明显<span class="n">任务高度可验证、交付物是文字或代码块</span></div>
+<table>
+  <thead><tr><th>岗位</th><th>这一年看到了什么</th><th>三年判断 / 保险动作</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>初级程序员 / 纯代码实现</td>
+      <td>BLS 直接把程序员（110,800 人）定成 −7%，理由是「企业用 AI 自动化重复编程任务，较高阶的部分转给软件开发者」；中国这边大厂把前端、后端合并成「AI 应用开发 / 全栈 AI 工程师」，3 个 HC 缩成 1 个</td>
+      <td>岗位不会消失，但「按需求写实现」这一层被压缩。动作：把交付物从代码转向「能跑的系统 + 能解释的取舍」。</td>
+    </tr>
+    <tr>
+      <td>手工测试 / 执行型 QA</td>
+      <td>WEF 雇主预期软件测试岗到 2032 年减少 16%（而 BLS 给 QA 的预测是 +6%，两个来源方向相反）；行业里「执行型测试」与「决策型测试」的分化被反复提到</td>
+      <td>测试用例生成、回归、缺陷复现都被接手了。动作：往「什么值得测、AI 生成的测试算不算过」这一层走。</td>
+    </tr>
+    <tr>
+      <td>L1 支持 / 坐席式 IT 服务</td>
+      <td>用户支持 −3%；微软自家 Agent 让工单量降 30%，Freshworks 客户里 65.7% 的工单在触达人工前被挡掉</td>
+      <td>标准问答基本交出去了。动作见第五节，你正在这条线上。</td>
+    </tr>
+    <tr>
+      <td>数据录入 / 固定报表 / 取数</td>
+      <td>自然语言取数、报表自动生成已是默认能力；BI 层「按需求拉个数」的需求正在消失</td>
+      <td>动作：从「出数」转到「定义指标口径 + 判断数据能不能用」。</td>
+    </tr>
+    <tr>
+      <td>初级技术文档 / 本地化</td>
+      <td>文档、变更说明、Release Note 的初稿生成已经很稳，人工主要做校对与定调</td>
+      <td>动作：把文档当产品，做「能被 agent 引用」的结构化知识。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="band">B. 被放大，但门槛同时提高<span class="n">AI 吃掉机械部分，剩下的是设计与判断</span></div>
+<table>
+  <thead><tr><th>岗位</th><th>这一年看到了什么</th><th>三年判断 / 保险动作</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>后端 / 前端 / 全栈开发</td>
+      <td>软件开发 BLS +10%（2025 年 171.8 万 → 2035 年 189.3 万），中位 135,980 美元；同时 Google 对外称 75% 的新代码由 AI 生成并经工程师核准（2026-04，媒体转述），微软 20–30%。METR 的随机对照试验里，16 位资深开源开发者在真实任务上反而慢了 19%，却自认快了 20%</td>
+      <td>产量不是瓶颈，评审和设计才是。动作：把「读别人的代码、判断它错在哪」当核心技能练。</td>
+    </tr>
+    <tr>
+      <td>运维 / SRE / DevOps</td>
+      <td>告警归因、日志分析、变更风险评估都在被自动化；但 DORA 的研究显示 AI 采用与交付吞吐 −1.5%、稳定性 −7.2% 相关——机器造得快，事故也造得多</td>
+      <td>动作：往「稳定性与成本的责任人」走，而不是「执行变更的人」。</td>
+    </tr>
+    <tr>
+      <td>数据库 / DBA</td>
+      <td>日常运维、慢查询优化被助手覆盖；但权限、备份恢复、数据主权这类高风险动作反而更需要人签字</td>
+      <td>动作：把「数据能不能给 AI 看」变成你的专业领域。</td>
+    </tr>
+    <tr>
+      <td>网络 / 系统管理员</td>
+      <td>网络支持 BLS 仅 +1%，网管中位 99,130 美元；小企业越来越多直接买托管服务</td>
+      <td>动作：往云网络、零信任、混合云运维靠。</td>
+    </tr>
+    <tr>
+      <td>数据工程 / 数据分析</td>
+      <td>数据科学家中位 120,230 美元，仍是增长最快的方向之一；但「写 SQL 出报表」这部分在被吞</td>
+      <td>动作：管道、口径、治理比可视化更值钱。</td>
+    </tr>
+    <tr>
+      <td>系统分析师 / 解决方案设计</td>
+      <td>中位 105,850 美元；AI 让需求梳理、方案比选快得多，但也让「看起来合理的烂方案」变多</td>
+      <td>动作：把「这个方案三年后会怎么坏」写成你的招牌能力。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="band">C. 明确在扩张<span class="n">岗位新、供给少、溢价明显</span></div>
+<table>
+  <thead><tr><th>岗位</th><th>这一年看到了什么</th><th>三年判断 / 保险动作</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>AI 应用开发 / Agent 工程</td>
+      <td>一份对 1,376 条 AI 工程招聘的分析里，forward deployed engineer 占 33%、agent engineer 占 19%；国内 2025 年 BOSS 直聘 AI 相关岗位月均新发职位数同比 +74.1%（2024 年为 36.5%）</td>
+      <td>真正的稀缺是「能把模型接进业务系统并负责上线」的人，不是会调 prompt 的人。</td>
+    </tr>
+    <tr>
+      <td>Forward Deployed Engineer（FDE）</td>
+      <td>薪资区间被报到 base 21–26.5 万美元；中国大厂等价岗位是「行业 AI 解决方案 + 交付」</td>
+      <td>这岗位本质是「技术 + 客户 + 落地」，IT 支持出身的人离它并不远。</td>
+    </tr>
+    <tr>
+      <td>AI 平台 / Infra / MLOps</td>
+      <td>Gartner 预期到 2028 年财富 500 强平均每家跑 15 万个 agent（2025 年不足 15 个），平台与治理需求跟着涨</td>
+      <td>「让 15 万个 agent 不乱动」本身就是新工种。</td>
+    </tr>
+    <tr>
+      <td>AI 安全 / 模型与 agent 治理</td>
+      <td>Gartner 判断到 2028 年超过一半的 AI 举措会因 agent 身份与授权问题停摆；安全分析师中位 129,180 美元</td>
+      <td>动作：把 IAM、最小权限、审计日志练成硬技能。</td>
+    </tr>
+    <tr>
+      <td>AI 产品经理 / AI 交付顾问</td>
+      <td>国内 HR 的说法是算法岗要求「反而提高了」（agent、AI infra、多模态、NLP），AI 产品岗在扩</td>
+      <td>动作：懂一个行业的脏流程，比懂模型参数更值钱。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="band">D. 被低估或相对稳<span class="n">不是热点，但难替代</span></div>
+<table>
+  <thead><tr><th>岗位</th><th>这一年看到了什么</th><th>三年判断 / 保险动作</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>安全运营（SOC）</td>
+      <td>AI SOC 铺得很快，L1 告警分诊被大量接管；但「这是误报还是真事」的判断、以及事后取证仍靠人</td>
+      <td>动作：从「看告警」转向「设计检测逻辑 + 应对 AI 攻击」。</td>
+    </tr>
+    <tr>
+      <td>ERP / 行业系统顾问</td>
+      <td>配置与文档环节被加速，但客户流程改造、跨部门博弈没变简单</td>
+      <td>这类岗位的护城河是行业知识，不是软件版本。</td>
+    </tr>
+    <tr>
+      <td>现场 / 硬件 / 交付实施</td>
+      <td>换机、布线、会议室、产线设备——自动化到不了</td>
+      <td>动作：叠加「能装也能看数据」的复合能力，别只做搬运。</td>
+    </tr>
+    <tr>
+      <td>IT 采购 / 资产 / 合规</td>
+      <td>AI 让比价、合同初筛变快，但供应商条款、数据合规的责任还在人</td>
+      <td>动作：把「AI 采购的边界条款」写成你的专长。</td>
+    </tr>
+    <tr>
+      <td>客户成功 / 售前支持</td>
+      <td>标准应答被 AI 接手，深度方案与关系维护还在人</td>
+      <td>动作：从「答问题」到「预测客户下一步会出什么事」。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="num">03</span>细分行业：同一个 AI，压的位置不一样</h2>
+
+<div class="hits">
+  <div class="h"><span class="tag red">压力最大</span> IT 外包与驻场服务</div>
+  <p>按人天计价的模式被直接冲击。印度五大 IT 服务商（TCS、Infosys、Wipro、HCLTech、Tech Mahindra）FY26 净减约 7,000 人，是近二十年首次净下降；到 2026 年 10 月，六家合计人数同比降近 3% 至 797,722。</p>
+  <p>同时 AI 相关岗位在涨。这意味着人不是消失了，是「人力套利」这门生意在缩。</p>
+</div>
+
+<div class="hits">
+  <div class="h">互联网平台 / 大厂</div>
+  <p>岗位结构出现剪刀差：2025 年四季度起，NLP 算法岗需求 −62%、语音合成 −43%、后端 −41%，前端、数据产品、测试开发降 20% 以上；同一年 AI 相关岗位月均新发 +74.1%。2026 届秋招里 AI 岗成了主轴（百度放出 4000+ offer，同比 +35%）。</p>
+  <p>对个人的含义：大厂的「入门岗」变少且更贵，进去的门票从「会写代码」变成「会做 AI 相关的事」。</p>
+</div>
+
+<div class="hits">
+  <div class="h">软件与 SaaS</div>
+  <p>代码产量暴增，评审与安全成为新瓶颈；计价方式开始从「按席位」转向「按结果」（Zendesk 2026-05 起只对已验证解决的 AI 工单收费）。</p>
+  <p>对个人的含义：会写功能的开发供给变多，会把功能做成「可持续运行的系统」的人变少。</p>
+</div>
+
+<div class="hits">
+  <div class="h">金融（银行 / 证券 / 保险）</div>
+  <p>自动化收益最大，同时也最谨慎：数据不能出域、模型要可解释、每一步要留痕。所以这里的岗位更少被裁、更多被「加要求」。</p>
+  <p>对个人的含义：合规与风控知识在这里是升值项，不是负担。</p>
+</div>
+
+<div class="hits">
+  <div class="h">制造业 / 工业软件</div>
+  <p>AI 落在预测性维护、视觉质检、排产优化上，收益是实的（省料、省停机）。但现场设备、老系统（MES/PLC）集成极难，人反而更缺。</p>
+  <p>对个人的含义：「懂设备 + 懂数据」的人在制造业比在互联网更稀缺。</p>
+</div>
+
+<div class="hits">
+  <div class="h">医疗信息化</div>
+  <p>文档、编码、病历结构化被大量自动化；诊断责任仍归医生。行业缺的是「把系统接进临床流程」的人。</p>
+  <p>对个人的含义：这里几乎没有「被 AI 抢活」的焦虑，只有「系统太烂没人会修」的现实。</p>
+</div>
+
+<div class="hits">
+  <div class="h">政务 / 央国企</div>
+  <p>采购周期长、合规重，AI 落地慢但确定；信创环境下的适配、迁移、运维需求稳定。</p>
+  <p>对个人的含义：技术新不新不重要，「稳、可审计、能背责」最重要。</p>
+</div>
+
+<div class="hits">
+  <div class="h">电信与运营商</div>
+  <p>网络自愈、客服自动化推进最快的一批；一线坐席与网管岗压缩明显，但网络工程与算力调度在扩。</p>
+</div>
+
+<div class="hits">
+  <div class="h">云与数据中心 / IDC</div>
+  <p>AI 把需求从「云资源」变成「算力 + 电力 + 机房」。运维自动化程度高，但物理层的人力反而紧。</p>
+  <p>对个人的含义：这是少数「越底层越安全」的方向。</p>
+</div>
+
+<div class="hits">
+  <div class="h">游戏</div>
+  <p>美术资产、外包环节被冲击最直接；引擎与玩法程序仍靠人，但初级岗位入口变窄。国内版号与出海节奏的影响，往往比 AI 更大。</p>
+</div>
+
+<div class="hits">
+  <div class="h">汽车软件 / 智能驾驶</div>
+  <p>AI 是产品本身，不是工具。数据闭环、仿真、功能安全（ISO 26262）带来的门槛，让这里成为少数「AI 越强、人越贵」的领域。</p>
+</div>
+
+<div class="hits">
+  <div class="h">半导体 / EDA</div>
+  <p>AI 辅助设计、验证提效明显，但工艺与物理约束不可绕过；人才供给长期不足。</p>
+</div>
+
+<div class="hits">
+  <div class="h">安全服务 / MSP</div>
+  <p>最有意思的一块：客户要把「AI 用起来」和「AI 别出事」同时解决，于是托管安全与 AI 治理变成新合约。</p>
+  <p>对个人的含义：IT 支持 → MSP → AI 治理，是一条真实存在的路径。</p>
+</div>
+
+<h2><span class="num">04</span>四条结构性规律</h2>
+<div class="card note">
+  <h3 style="margin-top:0">1. 入口在收窄，不是总量在塌</h3>
+  <p>Stanford 的数据显示，调整主要发生在「少招年轻人」上，而不是「多裁老员工」；而且集中发生在 AI 被用来「替代任务」而非「辅助人」的职业里。这意味着最难的不是失业，是入行。</p>
+</div>
+<div class="card note">
+  <h3 style="margin-top:0">2. 中间层变宽，但价格被重定</h3>
+  <p>AI 把一个人能干的事变多，于是「一人多岗」成为常态（前端后端合并、测试并入开发）。同样的岗位名，要求的产出翻倍，薪资不一定翻倍。</p>
+</div>
+<div class="card note">
+  <h3 style="margin-top:0">3. 新岗位都长在「把 AI 塞进流程」这件事上</h3>
+  <p>FDE、agent 工程、AI 治理、AI 支持工程，共同点不是模型能力，而是「懂业务脏活 + 能让它在生产里跑」。这类岗位对学历的要求反而在降——WEF 说不到四分之一雇主还把学历当作最重要的评估方式。</p>
+</div>
+<div class="card note">
+  <h3 style="margin-top:0">4. 外包与底层服务先动</h3>
+  <p>按人天计价、按工单计件的环节最先被重新定价：印度 IT 服务的首次净减员、呼叫中心与 L1 支持的挡单率，都是同一件事的不同侧面。</p>
+</div>
+
+<h2><span class="num">05</span>从 IT 支持出发，三条真实路径</h2>
+<p class="lede">你现在的起点不是劣势：你每天都在看「AI 在哪里失效」，这是纯算法岗看不到的信息。</p>
+
+<div class="path">
+  <div class="t">路径一 · AI 支持工程 / 知识工程</div>
+  <p class="why">为什么通：自助 Agent 的瓶颈不是模型，是知识结构与交接设计——微软那份复盘就是靠改这两件事把采纳率从 27% 拉到 50%。</p>
+  <p class="do">动作：<b>把 30 张工单做成一份结构化知识卡</b>，写清触发条件、已试步骤、失败判定、转人工话术；再推动它在团队里被 Agent 优先引用。</p>
+</div>
+
+<div class="path">
+  <div class="t">路径二 · AI 平台运维 / Agent 运维</div>
+  <p class="why">为什么通：Gartner 预期 2028 年每家大企业跑 15 万个 agent，而超过一半的举措会卡在身份与授权上——这正是 IT 支持的母语区。</p>
+  <p class="do">动作：<b>用 Copilot Studio 或 n8n / Dify 搭一个只读权限的小 agent</b>（比如「查设备保修 + 查历史工单」），把权限、日志、失败回退写清楚。</p>
+</div>
+
+<div class="path">
+  <div class="t">路径三 · 安全与合规型支持</div>
+  <p class="why">为什么通：越自动化，越需要有人守住「谁能动什么」。安全分析师中位 129,180 美元，且岗位预测为正。</p>
+  <p class="do">动作：<b>把公司的 IAM 与最小权限现状整理成一页图</b>，标出 AI 能碰和不能碰的边界，主动交给你的主管。</p>
+</div>
+
+<h2><span class="num">06</span>必须说清的不确定</h2>
+<div class="card warn">
+  <ul style="margin:0">
+    <li><strong>两个权威来源直接矛盾</strong>：WEF 雇主预期前端 −22%、测试 −16%；BLS 预测软件开发 +10%、QA +6%。前者是「雇主的预期」，后者是「统计模型的外推」，都可能错。谁对，取决于企业到底用 AI 省人还是用 AI 做更多事。</li>
+    <li><strong>裁员数据不能当因果</strong>：2026 年科技业裁员 22.5 万人，AI 常被写成理由；但同一时期 AI 也在造岗。The Economist 的估算甚至给出「造 100 万 vs 毁 20 万」的量级差——两边都不可全信。</li>
+    <li><strong>METR 那类实验样本很小</strong>（16 人、246 个任务、资深开源开发者），不能推广成「AI 让人变慢」。它更可靠的结论是：人对 AI 的效率感知极不准。</li>
+    <li><strong>中国与美国的数据不能互换</strong>：中国校招与社招的结构变化（AI 岗占比上升、传统技术岗缩招）更多反映企业投资方向，不是职业总量的最终答案。</li>
+    <li><strong>我的判断会错的地方</strong>：我认为「判断层」的溢价能维持 3 年以上；如果模型在长周期、多系统、要担责的任务上进步得比预期快，这个假设就要下调。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">三个可被检验的预测（我自己的，写下来好被打脸）</h3>
+  <ul>
+    <li>到 2028 年，「AI 支持工程 / 知识工程」会成为 IT 服务台里的标准岗位名，而不是兼职任务。</li>
+    <li>到 2028 年，纯执行型测试与 L1 坐席的岗位数在多数市场会低于 2026 年，但「会用 AI 的 QA / 支持」薪资高于现在。</li>
+    <li>2027 年前后会出现一波「agent 上线事故」的公开案例，把权限与审计推到采购清单前面。</li>
+  </ul>
+</div>
+
+<h2><span class="num">07</span>来源</h2>
+<ol class="sources">
+  <li>World Economic Forum, <a href="https://www.weforum.org/media/future-of-jobs-report-2027-89-million-net-new-jobs-2032">Future of Jobs Report 2027 新闻稿</a>（2026-12-02；1500+ 雇主、28 个行业、55 个经济体）</li>
+  <li>U.S. BLS, <a href="https://www.bls.gov/ooh/computer-and-information-technology/">Computer and Information Technology Occupations</a>；<a href="https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm">Software Developers, QA Analysts, and Testers</a>；<a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm">Computer Programmers</a>；<a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm">Computer Support Specialists</a></li>
+  <li>Stanford Digital Economy Lab, <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">No Widespread Displacement, but the AI Employment Gap for Young Workers Has Widened to 19%</a>（2026-08-12）；原论文 <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Canaries in the Coal Mine?</a></li>
+  <li>METR 随机对照试验（16 名资深开发者、246 个真实任务，实测慢 19%、自认快 20%），汇总见 <a href="https://dev.to/adioof/ai-made-devs-feel-20-faster-but-measured-19-slower-nobodys-ready-for-that-conversation-1ki8">DEV Community 整理</a></li>
+  <li>DORA, <a href="https://dora.dev/ai/gen-ai-report/">Impact of Generative AI in Software Development</a>；<a href="https://dora.dev/ai/roi/report/">ROI of AI-assisted Software Development（2026）</a></li>
+  <li>AI 代码占比：<a href="https://agentscamp.com/guides/concepts/ai-coding-statistics-2026">AgentsCamp 汇总</a>（Google 75%、Microsoft 20–30%，均为媒体转述）</li>
+  <li>裁员：<a href="https://www.trueup.io/layoffs">TrueUp 2026 追踪</a>；<a href="https://www.cnbc.com/2026/11/27/sap-job-cuts-ai-restructuring.html">CNBC：SAP 至少裁 1 万人做 AI 重组</a>（2026-11-27）</li>
+  <li>印度 IT 服务：<a href="https://hr.economictimes.indiatimes.com/news/industry/top-it-firms-hiring-turns-negative-as-headcount-falls-over-7000-in-fy26/130527789">ETHRWorld：FY26 头部 IT 企业净减 7000+</a>；<a href="https://forkast.news/indias-it-giants-are-cutting-jobs-for-the-first-time-in-20-years-ai-agents-are-eating-the-model-that-built-them/">Forkast：二十年首次净减员</a></li>
+  <li>中国：<a href="http://zqb.cyol.com/pc/content/202611/24/content_433355.html">中国青年报《AI 冲击下，计算机类专业如何培养人才》</a>（2026-11-24，引麦可思 2026 就业蓝皮书）；<a href="https://www.tmtpost.com/8138051.html">钛媒体：互联网大厂 AI 人才争夺</a>；<a href="https://lieyunpro.com/archives/501361">猎云网《大厂 HR：AI 时代，我们招什么人》</a>（2026-05）</li>
+  <li>新岗位与薪资：<a href="https://www.agentnative.dev/blog/what-1-376-ai-engineering-job-ads-say-about-getting-hired-in-2026">1,376 条 AI 工程招聘分析</a>；<a href="https://www.engagedheadhunters.com/blog/ai-operator-and-forward-deployed-engineer-salary-guide-2026">FDE 薪酬指引 2026</a></li>
+  <li>微软支持 Agent 案例：<a href="https://www.microsoft.com/insidetrack/blog/building-trust-in-ai-powered-support-at-microsoft-our-employee-self-service-agent-story/">Microsoft Inside Track</a>（2026-10-08）；<a href="https://www.freshworks.com/theworks/employee-experience/freshservice-benchmark-2025-takeaways/">Freshservice Benchmark 2025</a></li>
+  <li>Gartner：<a href="https://www.gartner.com/en/newsroom/press-releases/2026-04-28-gartner-identifies-six-steps-to-manage-artificial-intelligence-agent-sprawl">AI Agent Sprawl</a>；<a href="https://www.gartner.com/en/articles/ai-agent-reality-check">AI Agent Reality Check</a></li>
+</ol>
+
+<footer>
+  这张图的用法：把它当「问题清单」，不是当结论。任何一个岗位，先问那三个问题（能验证吗、谁负责、要不要现场），再对照表里那行。<br>
+  数据为 2025–2026 年公开来源，预测部分已标注归属；我的判断部分已与数据分开写。
+</footer>
+
+</div>
+</body>
+</html>
